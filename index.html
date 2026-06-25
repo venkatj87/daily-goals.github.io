@@ -8,283 +8,159 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #222535;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text: #e8eaf0;
-    --muted: #7b80a0;
-    --accent: #7c6af7;
-    --accent-glow: rgba(124,106,247,0.15);
-    --green: #3ecf8e;
-    --green-bg: rgba(62,207,142,0.08);
-    --amber: #f59e0b;
-    --amber-bg: rgba(245,158,11,0.08);
-    --coral: #f87171;
-    --teal: #2dd4bf;
-    --blue: #60a5fa;
-    --radius: 10px;
-    --radius-sm: 6px;
+    --bg:#0f1117;--surface:#1a1d27;--surface2:#222535;
+    --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+    --text:#e8eaf0;--muted:#7b80a0;
+    --accent:#7c6af7;--green:#3ecf8e;--green-bg:rgba(62,207,142,0.08);
+    --amber:#f59e0b;--coral:#f87171;--teal:#2dd4bf;--blue:#60a5fa;
+    --radius:10px;--radius-sm:6px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  /* Layout */
-  .app { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6}
+  .app{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem}
 
   /* Header */
-  .header { margin-bottom: 2rem; }
-  .header-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
-  .greeting { font-size: 1.5rem; font-weight: 600; color: var(--text); }
-  .greeting span { color: var(--accent); }
-  .date-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    background: var(--surface2);
-    border: 0.5px solid var(--border2);
-    border-radius: 20px;
-    padding: 4px 14px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
+  .header{margin-bottom:1.5rem}
+  .header-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:0.75rem}
+  .greeting{font-size:1.5rem;font-weight:600}
+  .greeting span{color:var(--accent)}
+  .header-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .date-pill{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surface2);border:0.5px solid var(--border2);border-radius:20px;padding:4px 14px;color:var(--muted);white-space:nowrap}
 
-  /* Progress bar */
-  .progress-wrap { margin-bottom: 0.5rem; }
-  .progress-labels { display: flex; justify-content: space-between; margin-bottom: 6px; }
-  .progress-label { font-size: 12px; color: var(--muted); }
-  .progress-count { font-size: 12px; font-weight: 500; color: var(--green); }
-  .progress-track { height: 4px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--teal)); border-radius: 4px; transition: width 0.4s ease; }
+  /* Live clock */
+  .live-clock{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:500;color:var(--teal);letter-spacing:0.04em;line-height:1}
+  .current-block-banner{background:rgba(124,106,247,0.1);border:0.5px solid rgba(124,106,247,0.3);border-radius:var(--radius);padding:8px 14px;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+  .now-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  .now-text{font-size:13px;color:var(--text)}
+  .now-time{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);font-weight:500}
+
+  /* Notif banner */
+  .notif-banner{display:flex;align-items:center;gap:10px;background:var(--surface);border:0.5px solid var(--border2);border-radius:var(--radius);padding:10px 14px;margin-bottom:1rem;flex-wrap:wrap}
+  .notif-btn{padding:5px 14px;font-size:12px;font-weight:500;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;white-space:nowrap;transition:opacity 0.15s}
+  .notif-btn:hover{opacity:0.85}
+  .notif-btn.off{background:var(--surface2);color:var(--muted);border:0.5px solid var(--border2)}
+  .notif-status{font-size:12px;color:var(--muted);flex:1}
+
+  /* Progress */
+  .progress-wrap{margin-bottom:0.5rem}
+  .progress-labels{display:flex;justify-content:space-between;margin-bottom:6px}
+  .progress-label{font-size:12px;color:var(--muted)}
+  .progress-count{font-size:12px;font-weight:500;color:var(--green)}
+  .progress-track{height:4px;background:var(--surface2);border-radius:4px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--teal));border-radius:4px;transition:width 0.4s ease}
 
   /* Tabs */
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; }
-  .tab {
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: 500;
-    border: 0.5px solid var(--border2);
-    border-radius: 20px;
-    cursor: pointer;
-    background: transparent;
-    color: var(--muted);
-    transition: all 0.15s;
-    letter-spacing: 0.01em;
-  }
-  .tab:hover { color: var(--text); border-color: var(--border2); }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+  .tab{padding:6px 14px;font-size:12px;font-weight:500;border:0.5px solid var(--border2);border-radius:20px;cursor:pointer;background:transparent;color:var(--muted);transition:all 0.15s;letter-spacing:0.01em}
+  .tab:hover{color:var(--text)}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-  /* Sections */
-  .section { display: none; }
-  .section.active { display: block; }
+  .section{display:none}.section.active{display:block}
+  .section-label{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem}
 
-  /* Section header */
-  .section-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-  }
+  /* Schedule blocks — BIG TIME */
+  .blocks{display:flex;flex-direction:column;gap:6px}
+  .block{display:flex;align-items:flex-start;gap:14px;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:all 0.15s;position:relative}
+  .block:hover{border-color:var(--border2);background:var(--surface2)}
+  .block.done{border-color:rgba(62,207,142,0.2);background:var(--green-bg)}
+  .block.done .block-title{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(255,255,255,0.2)}
+  .block.done .block-time-big{color:rgba(123,128,160,0.4)}
+  .block.done .block-desc{color:rgba(123,128,160,0.5)}
+  .block.now-active{border-color:rgba(124,106,247,0.4);border-width:1px;box-shadow:0 0 0 1px rgba(124,106,247,0.1)}
 
-  /* Time blocks */
-  .blocks { display: flex; flex-direction: column; gap: 6px; }
-  .block {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px 14px;
-    cursor: pointer;
-    transition: all 0.15s;
-    position: relative;
-  }
-  .block:hover { border-color: var(--border2); background: var(--surface2); }
-  .block.done { border-color: rgba(62,207,142,0.2); background: var(--green-bg); }
-  .block.done .block-title { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.2); }
-  .block.done .block-time { color: rgba(123,128,160,0.5); }
-  .block.done .block-desc { color: rgba(123,128,160,0.5); }
+  .check{width:20px;height:20px;border:1.5px solid var(--border2);border-radius:50%;flex-shrink:0;margin-top:4px;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+  .block.done .check{background:var(--green);border-color:var(--green)}
+  .check-mark{font-size:11px;color:#0f1117;display:none}
+  .block.done .check-mark{display:block}
 
-  .check {
-    width: 18px; height: 18px;
-    border: 1.5px solid var(--border2);
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 2px;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.15s;
-  }
-  .block.done .check { background: var(--green); border-color: var(--green); }
-  .check-mark { font-size: 10px; color: #0f1117; display: none; }
-  .block.done .check-mark { display: block; }
+  /* Time column — big and prominent */
+  .block-time-col{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;min-width:90px;padding-top:2px}
+  .block-time-big{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;color:var(--teal);line-height:1.2;white-space:nowrap}
+  .block-time-dur{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
+  .block-tag{font-size:10px;font-weight:600;padding:1px 7px;border-radius:20px;letter-spacing:0.04em;margin-top:5px;display:inline-block}
+  .tag-ai{background:rgba(124,106,247,0.15);color:var(--accent)}
+  .tag-code{background:rgba(45,212,191,0.1);color:var(--teal)}
+  .tag-job{background:rgba(96,165,250,0.1);color:var(--blue)}
+  .tag-health{background:rgba(62,207,142,0.1);color:var(--green)}
+  .tag-mind{background:rgba(248,113,113,0.1);color:var(--coral)}
+  .tag-rest{background:rgba(245,158,11,0.08);color:var(--amber)}
 
-  .block-body { flex: 1; min-width: 0; }
-  .block-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
-  .block-time {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .block-tag {
-    font-size: 10px;
-    font-weight: 600;
-    padding: 1px 7px;
-    border-radius: 20px;
-    letter-spacing: 0.04em;
-  }
-  .tag-ai { background: rgba(124,106,247,0.15); color: var(--accent); }
-  .tag-code { background: rgba(45,212,191,0.1); color: var(--teal); }
-  .tag-job { background: rgba(96,165,250,0.1); color: var(--blue); }
-  .tag-health { background: rgba(62,207,142,0.1); color: var(--green); }
-  .tag-mind { background: rgba(248,113,113,0.1); color: var(--coral); }
-  .tag-rest { background: rgba(245,158,11,0.08); color: var(--amber); }
+  .block-body{flex:1;min-width:0}
+  .block-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+  .block-desc{font-size:12px;color:var(--muted);line-height:1.5}
 
-  .block-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
-  .block-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  /* Habits */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.5rem}
+  .stat{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+  .stat-num{font-size:20px;font-weight:600;font-family:'JetBrains Mono',monospace}
+  .stat-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+  .habits{display:flex;flex-direction:column;gap:6px}
+  .habit{display:flex;align-items:center;gap:10px;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:11px 14px;cursor:pointer;transition:all 0.15s}
+  .habit:hover{border-color:var(--border2)}
+  .habit.done{background:var(--green-bg);border-color:rgba(62,207,142,0.2)}
+  .habit.done .habit-name{text-decoration:line-through;text-decoration-color:rgba(255,255,255,0.2);color:var(--muted)}
+  .habit-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all 0.15s}
+  .habit.done .habit-check{background:var(--green);border-color:var(--green);color:#0f1117}
+  .habit-name{font-size:13px;color:var(--text);flex:1}
+  .habit-streak{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);font-weight:500}
 
-  /* Weekly tracker */
-  .weekly-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 1.5rem; }
-  .day-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .day-name { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .day-dot {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    border: 0.5px solid var(--border2);
-    background: var(--surface);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 500; color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .day-dot:hover { border-color: var(--accent); color: var(--accent); }
-  .day-dot.filled { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .day-dot.today { border-color: var(--teal); color: var(--teal); }
-  .day-dot.today.filled { background: var(--teal); border-color: var(--teal); color: #0f1117; }
-
-  /* Habit grid */
-  .habits { display: flex; flex-direction: column; gap: 6px; }
-  .habit {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 10px 14px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .habit:hover { border-color: var(--border2); }
-  .habit.done { background: var(--green-bg); border-color: rgba(62,207,142,0.2); }
-  .habit.done .habit-name { text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.2); color: var(--muted); }
-  .habit-check {
-    width: 16px; height: 16px; border-radius: 4px;
-    border: 1.5px solid var(--border2);
-    flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 10px; transition: all 0.15s;
-  }
-  .habit.done .habit-check { background: var(--green); border-color: var(--green); color: #0f1117; }
-  .habit-name { font-size: 13px; color: var(--text); flex: 1; }
-  .habit-streak {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; color: var(--amber); font-weight: 500;
-  }
+  /* Weekly */
+  .weekly-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:1.5rem}
+  .day-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .day-name{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+  .day-dot{width:32px;height:32px;border-radius:50%;border:0.5px solid var(--border2);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--muted);cursor:pointer;transition:all 0.15s}
+  .day-dot:hover{border-color:var(--accent);color:var(--accent)}
+  .day-dot.filled{background:var(--accent);border-color:var(--accent);color:#fff}
+  .day-dot.today{border-color:var(--teal);color:var(--teal)}
+  .day-dot.today.filled{background:var(--teal);border-color:var(--teal);color:#0f1117}
 
   /* Notes */
-  .note-wrap { margin-top: 0.75rem; }
-  .note-box {
-    width: 100%;
-    background: var(--surface);
-    border: 0.5px solid var(--border2);
-    border-radius: var(--radius);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    padding: 12px 14px;
-    resize: vertical;
-    min-height: 100px;
-    line-height: 1.6;
-    outline: none;
-    transition: border-color 0.15s;
-  }
-  .note-box:focus { border-color: var(--accent); }
-  .note-box::placeholder { color: var(--muted); }
-  .note-save {
-    margin-top: 8px;
-    padding: 6px 16px;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius-sm);
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
-  .note-save:hover { opacity: 0.85; }
+  .note-box{width:100%;background:var(--surface);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:'Inter',sans-serif;font-size:13px;padding:12px 14px;resize:vertical;min-height:100px;line-height:1.6;outline:none;transition:border-color 0.15s}
+  .note-box:focus{border-color:var(--accent)}
+  .note-box::placeholder{color:var(--muted)}
+  .note-save{margin-top:8px;padding:6px 16px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-size:12px;font-weight:500;cursor:pointer;transition:opacity 0.15s}
+  .note-save:hover{opacity:0.85}
 
-  /* Stats strip */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 1.5rem; }
-  .stat {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px;
-    text-align: center;
-  }
-  .stat-num { font-size: 20px; font-weight: 600; color: var(--text); font-family: 'JetBrains Mono', monospace; }
-  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .reset-wrap{margin-top:1.5rem;text-align:center}
+  .reset-btn{background:transparent;border:0.5px solid var(--border2);color:var(--muted);font-size:12px;padding:6px 16px;border-radius:var(--radius-sm);cursor:pointer;transition:all 0.15s}
+  .reset-btn:hover{border-color:var(--coral);color:var(--coral)}
 
-  /* Reset button */
-  .reset-wrap { margin-top: 1.5rem; text-align: center; }
-  .reset-btn {
-    background: transparent;
-    border: 0.5px solid var(--border2);
-    color: var(--muted);
-    font-size: 12px;
-    padding: 6px 16px;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .reset-btn:hover { border-color: var(--coral); color: var(--coral); }
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);border:0.5px solid var(--border2);color:var(--text);font-size:13px;padding:10px 20px;border-radius:20px;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;z-index:999}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* Toast */
-  .toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
-    background: var(--surface2); border: 0.5px solid var(--border2);
-    color: var(--text); font-size: 13px; padding: 10px 20px;
-    border-radius: 20px; opacity: 0; transition: all 0.3s; pointer-events: none;
-    white-space: nowrap; z-index: 999;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* Mobile */
-  @media (max-width: 600px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .weekly-grid { gap: 4px; }
-    .day-dot { width: 24px; height: 24px; font-size: 10px; }
+  @media(max-width:600px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .live-clock{font-size:1.5rem}
+    .block-time-col{min-width:75px}
+    .block-time-big{font-size:13px}
   }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- Header -->
   <div class="header">
     <div class="header-top">
       <div class="greeting">Good morning, <span>Venkat</span> 👋</div>
-      <div class="date-pill" id="datePill"></div>
+      <div class="header-right">
+        <div class="live-clock" id="liveClock">00:00:00</div>
+        <div class="date-pill" id="datePill"></div>
+      </div>
     </div>
+
+    <!-- Current block banner -->
+    <div class="current-block-banner" id="currentBanner">
+      <div class="now-dot"></div>
+      <div class="now-text" id="nowText">Loading...</div>
+    </div>
+
+    <!-- Notification banner -->
+    <div class="notif-banner" id="notifBanner">
+      <span class="notif-status" id="notifStatus">Enable push notifications to get reminders when each block starts.</span>
+      <button class="notif-btn" id="notifBtn" onclick="requestNotifPermission()">Enable notifications</button>
+    </div>
+
     <div class="progress-wrap">
       <div class="progress-labels">
         <span class="progress-label">Today's progress</span>
@@ -294,34 +170,26 @@
     </div>
   </div>
 
-  <!-- Tabs -->
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('schedule')">Schedule</button>
-    <button class="tab" onclick="switchTab('habits')">Habits</button>
-    <button class="tab" onclick="switchTab('weekly')">Weekly</button>
-    <button class="tab" onclick="switchTab('notes')">Notes</button>
+    <button class="tab active" onclick="switchTab('schedule',this)">Schedule</button>
+    <button class="tab" onclick="switchTab('habits',this)">Habits</button>
+    <button class="tab" onclick="switchTab('weekly',this)">Weekly</button>
+    <button class="tab" onclick="switchTab('notes',this)">Notes</button>
   </div>
 
-  <!-- SCHEDULE TAB -->
   <div id="tab-schedule" class="section active">
     <div class="section-label">Tap a block to mark it done</div>
     <div class="blocks" id="scheduleBlocks"></div>
-    <div class="reset-wrap">
-      <button class="reset-btn" onclick="resetDay()">Reset today's checklist</button>
-    </div>
+    <div class="reset-wrap"><button class="reset-btn" onclick="resetDay()">Reset today's checklist</button></div>
   </div>
 
-  <!-- HABITS TAB -->
   <div id="tab-habits" class="section">
     <div class="stats" id="habitStats"></div>
     <div class="section-label">Daily non-negotiables</div>
     <div class="habits" id="habitList"></div>
-    <div class="reset-wrap">
-      <button class="reset-btn" onclick="resetHabits()">Reset habits for today</button>
-    </div>
+    <div class="reset-wrap"><button class="reset-btn" onclick="resetHabits()">Reset habits for today</button></div>
   </div>
 
-  <!-- WEEKLY TAB -->
   <div id="tab-weekly" class="section">
     <div class="section-label">This week — click a day to mark it complete</div>
     <div class="weekly-grid" id="weeklyGrid"></div>
@@ -329,7 +197,6 @@
     <div class="blocks" id="weeklyGoals"></div>
   </div>
 
-  <!-- NOTES TAB -->
   <div id="tab-notes" class="section">
     <div class="section-label">Today's wins, blockers, and reflections</div>
     <div class="note-wrap">
@@ -338,9 +205,6 @@
     </div>
     <div style="margin-top:1.5rem">
       <div class="section-label">Week score</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem">
-        <span style="font-size:13px;color:var(--muted)">How was this week overall?</span>
-      </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap" id="scoreButtons"></div>
     </div>
     <div style="margin-top:1.5rem">
@@ -348,114 +212,210 @@
       <div id="pastNotes" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
   </div>
-
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
 // ─── DATA ───────────────────────────────────────────────────────────────────
-
 const SCHEDULE = [
-  { id:'s1', time:'05:30–06:00', tag:'health', tagLabel:'Health', title:'Wake up ritual', desc:'500ml water + lemon, 5 min breathwork. No phone.' },
-  { id:'s2', time:'06:00–07:00', tag:'health', tagLabel:'Exercise', title:'Exercise block', desc:'30–40 min run or gym. 10 min cool down + mobility.' },
-  { id:'s3', time:'07:00–07:30', tag:'health', tagLabel:'Nutrition', title:'High-protein breakfast', desc:'Eggs + oats or Greek yoghurt + berries. Take morning supplements (Omega-3, Vit D3, Magnesium).' },
-  { id:'s4', time:'07:30–09:30', tag:'ai', tagLabel:'AI Learning', title:'Deep work 1 — AI course', desc:'LangChain / LangGraph / OWASP LLM Top 10. Best cognitive window — protect it.' },
-  { id:'s5', time:'09:30–09:45', tag:'rest', tagLabel:'Break', title:'Short break', desc:'Walk or tea. No social media.' },
-  { id:'s6', time:'09:45–11:45', tag:'code', tagLabel:'Coding', title:'Deep work 2 — coding practice', desc:'LeetCode / HackerRank (Python). Arrays, trees, graphs. Simulate timed test on Saturdays.' },
-  { id:'s7', time:'11:45–12:30', tag:'rest', tagLabel:'Lunch', title:'Lunch + rest', desc:'Balanced meal. 10 min walk. Optional vocabulary podcast.' },
-  { id:'s8', time:'12:30–14:30', tag:'job', tagLabel:'Job Search', title:'Job search block', desc:'Adzuna, LinkedIn, CWJobs. Tailor CV + cover letter. Apply to 3–5 roles. Track in Notion.' },
-  { id:'s9', time:'14:30–15:30', tag:'code', tagLabel:'Build', title:'Portfolio project build', desc:'Agentic pipeline, RAG tool, or LLM security demo. Push to GitHub.' },
-  { id:'s10', time:'15:30–16:00', tag:'mind', tagLabel:'English', title:'English communication practice', desc:'Record yourself answering 1 interview question. Listen back. Re-record once.' },
-  { id:'s11', time:'16:00–17:00', tag:'job', tagLabel:'Job Admin', title:'Recruiter replies + follow-up', desc:'Reply to recruiters, LinkedIn DMs, follow-up emails.' },
-  { id:'s12', time:'17:00–18:30', tag:'rest', tagLabel:'Rest', title:'Free time / family / walk', desc:'Disconnect. Recovery, not scrolling.' },
-  { id:'s13', time:'18:30–19:30', tag:'health', tagLabel:'Dinner', title:'Dinner', desc:'Protein + veg. Light carbs if exercising tomorrow. No heavy meals after 19:30.' },
-  { id:'s14', time:'19:30–20:30', tag:'mind', tagLabel:'Reading', title:'Reading', desc:'1 book per month: Kahneman → Robson → Bostrom → Zinsser → Pragmatic Programmer → Voss.' },
-  { id:'s15', time:'20:30–21:00', tag:'mind', tagLabel:'Reflect', title:'Reflection + planning', desc:'5 min journal. What did you complete? What are tomorrow\'s 3 priorities? Evening supplements.' },
-  { id:'s16', time:'21:00–22:00', tag:'rest', tagLabel:'Wind down', title:'Wind down', desc:'No screens. Podcast, chess, or light reading. Asleep by 22:00.' },
+  {id:'s1', start:'05:30', end:'06:00', tag:'health', tagLabel:'Health',   title:'Wake up ritual',            desc:'500ml water + lemon, 5 min breathwork. No phone.'},
+  {id:'s2', start:'06:00', end:'07:00', tag:'health', tagLabel:'Exercise', title:'Exercise block',             desc:'30–40 min run or gym. 10 min cool down + mobility.'},
+  {id:'s3', start:'07:00', end:'07:30', tag:'health', tagLabel:'Nutrition',title:'High-protein breakfast',     desc:'Eggs + oats or Greek yoghurt + berries. Morning supplements: Omega-3, Vit D3, Magnesium.'},
+  {id:'s4', start:'07:30', end:'09:30', tag:'ai',     tagLabel:'AI Learning',title:'Deep work 1 — AI course', desc:'LangChain / LangGraph / OWASP LLM Top 10. Best cognitive window — protect it.'},
+  {id:'s5', start:'09:30', end:'09:45', tag:'rest',   tagLabel:'Break',    title:'Short break',               desc:'Walk or tea. No social media.'},
+  {id:'s6', start:'09:45', end:'11:45', tag:'code',   tagLabel:'Coding',   title:'Deep work 2 — coding practice', desc:'LeetCode / HackerRank (Python). Arrays, trees, graphs. Simulate timed test on Saturdays.'},
+  {id:'s7', start:'11:45', end:'12:30', tag:'rest',   tagLabel:'Lunch',    title:'Lunch + rest',              desc:'Balanced meal. 10 min walk. Optional vocabulary podcast.'},
+  {id:'s8', start:'12:30', end:'14:30', tag:'job',    tagLabel:'Job Search',title:'Job search block',         desc:'Adzuna, LinkedIn, CWJobs. Tailor CV + cover letter. Apply to 3–5 roles. Track in Notion.'},
+  {id:'s9', start:'14:30', end:'15:30', tag:'code',   tagLabel:'Build',    title:'Portfolio project build',   desc:'Agentic pipeline, RAG tool, or LLM security demo. Push to GitHub.'},
+  {id:'s10',start:'15:30', end:'16:00', tag:'mind',   tagLabel:'English',  title:'English communication practice', desc:'Record yourself answering 1 interview question. Listen back. Re-record once.'},
+  {id:'s11',start:'16:00', end:'17:00', tag:'job',    tagLabel:'Job Admin', title:'Recruiter replies + follow-up', desc:'Reply to recruiters, LinkedIn DMs, follow-up emails.'},
+  {id:'s12',start:'17:00', end:'18:30', tag:'rest',   tagLabel:'Rest',     title:'Free time / family / walk', desc:'Disconnect. Recovery, not scrolling.'},
+  {id:'s13',start:'18:30', end:'19:30', tag:'health', tagLabel:'Dinner',   title:'Dinner',                    desc:'Protein + veg. Light carbs if exercising tomorrow. No heavy meals after 19:30.'},
+  {id:'s14',start:'19:30', end:'20:30', tag:'mind',   tagLabel:'Reading',  title:'Reading',                   desc:'1 book per month: Kahneman → Robson → Bostrom → Zinsser → Pragmatic Programmer → Voss.'},
+  {id:'s15',start:'20:30', end:'21:00', tag:'mind',   tagLabel:'Reflect',  title:'Reflection + planning',     desc:"5 min journal. What did you complete? Tomorrow's 3 priorities. Evening supplements."},
+  {id:'s16',start:'21:00', end:'22:00', tag:'rest',   tagLabel:'Wind down',title:'Wind down',                 desc:'No screens. Podcast, chess, or light reading. Asleep by 22:00.'},
 ];
 
 const HABITS = [
-  { id:'h1', name:'Chess (15 min) — chess.com or Lichess', icon:'♟' },
-  { id:'h2', name:'Wordle / Spelling Bee (5 min vocabulary)', icon:'🔤' },
-  { id:'h3', name:'2.5L water target hit', icon:'💧' },
-  { id:'h4', name:'Morning supplements taken', icon:'💊' },
-  { id:'h5', name:'Evening supplements taken', icon:'🌙' },
-  { id:'h6', name:'No caffeine after 14:00', icon:'☕' },
-  { id:'h7', name:'LinkedIn: commented on 2 AI posts', icon:'💼' },
-  { id:'h8', name:'Spoke 1 interview answer aloud and recorded it', icon:'🎙' },
-  { id:'h9', name:'In bed by 22:00', icon:'😴' },
-  { id:'h10', name:'No doom-scrolling (phone free after 21:00)', icon:'📵' },
+  {id:'h1', name:'Chess (15 min) — chess.com or Lichess', icon:'♟'},
+  {id:'h2', name:'Wordle / Spelling Bee (5 min vocabulary)', icon:'🔤'},
+  {id:'h3', name:'2.5L water target hit', icon:'💧'},
+  {id:'h4', name:'Morning supplements taken', icon:'💊'},
+  {id:'h5', name:'Evening supplements taken', icon:'🌙'},
+  {id:'h6', name:'No caffeine after 14:00', icon:'☕'},
+  {id:'h7', name:'LinkedIn: commented on 2 AI posts', icon:'💼'},
+  {id:'h8', name:'Spoke 1 interview answer aloud and recorded it', icon:'🎙'},
+  {id:'h9', name:'In bed by 22:00', icon:'😴'},
+  {id:'h10',name:'No doom-scrolling (phone free after 21:00)', icon:'📵'},
 ];
 
 const WEEKLY_GOALS = [
-  { id:'w1', title:'Applied to 15–20 roles (outside IR35)', desc:'Track each in Notion with status and follow-up date.' },
-  { id:'w2', title:'Completed 1 AI course module or chapter', desc:'LangChain / LangGraph / OWASP LLM Top 10.' },
-  { id:'w3', title:'Solved 5+ LeetCode problems (Python)', desc:'Aim for 3 Easy + 2 Medium minimum.' },
-  { id:'w4', title:'Saturday: 90 min timed mock coding test', desc:'No pausing, simulate real conditions.' },
-  { id:'w5', title:'Sunday: 1 mock behavioural interview (recorded)', desc:'Listen back, note filler words, re-record once.' },
-  { id:'w6', title:'Made progress on portfolio project', desc:'At least 1 commit pushed to GitHub.' },
-  { id:'w7', title:'Read 30+ pages of monthly book', desc:'Kahneman / Robson / Bostrom / Zinsser etc.' },
-  { id:'w8', title:'Sunday weekly review completed', desc:'Scored the week 1–10, set 3 priorities for next week.' },
+  {id:'w1', title:'Applied to 15–20 roles (outside IR35)', desc:'Track each in Notion with status and follow-up date.'},
+  {id:'w2', title:'Completed 1 AI course module or chapter', desc:'LangChain / LangGraph / OWASP LLM Top 10.'},
+  {id:'w3', title:'Solved 5+ LeetCode problems (Python)', desc:'Aim for 3 Easy + 2 Medium minimum.'},
+  {id:'w4', title:'Saturday: 90 min timed mock coding test', desc:'No pausing, simulate real conditions.'},
+  {id:'w5', title:'Sunday: 1 mock behavioural interview (recorded)', desc:'Listen back, note filler words, re-record once.'},
+  {id:'w6', title:'Made progress on portfolio project', desc:'At least 1 commit pushed to GitHub.'},
+  {id:'w7', title:'Read 30+ pages of monthly book', desc:'Kahneman / Robson / Bostrom / Zinsser etc.'},
+  {id:'w8', title:'Sunday weekly review completed', desc:'Scored the week 1–10, set 3 priorities for next week.'},
 ];
 
-// ─── STATE ──────────────────────────────────────────────────────────────────
+// ─── HELPERS ────────────────────────────────────────────────────────────────
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function weekKey(){const d=new Date();d.setDate(d.getDate()-d.getDay());return'week-'+d.toISOString().slice(0,10)}
+function gs(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
-function todayKey() { return new Date().toISOString().slice(0,10); }
-function weekKey()  { const d=new Date(); d.setDate(d.getDate()-d.getDay()); return 'week-'+d.toISOString().slice(0,10); }
+function getScheduleDone(){return gs('schedule-'+todayKey(),{})}
+function setScheduleDone(v){ss('schedule-'+todayKey(),v)}
+function getHabitsDone(){return gs('habits-'+todayKey(),{})}
+function setHabitsDone(v){ss('habits-'+todayKey(),v)}
+function getWeeklyDone(){return gs('weekly-goals-'+weekKey(),{})}
+function setWeeklyDone(v){ss('weekly-goals-'+weekKey(),v)}
+function getWeekDays(){return gs('weekdays-'+weekKey(),{})}
+function setWeekDays(v){ss('weekdays-'+weekKey(),v)}
+function getHabitStreaks(){return gs('habit-streaks',{})}
+function setHabitStreaks(v){ss('habit-streaks',v)}
+function getNotes(){return gs('notes',[])}
+function setNotes(v){ss('notes',v)}
+function getWeekScore(){return gs('weekscore-'+weekKey(),0)}
+function setWeekScore(v){ss('weekscore-'+weekKey(),v)}
 
-function getState(key, def) {
-  try { const v=localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch(e){ return def; }
+// ─── TIME UTILS ─────────────────────────────────────────────────────────────
+function timeToMins(t){const[h,m]=t.split(':').map(Number);return h*60+m}
+function minsToDisplay(m){const h=Math.floor(m/60),mm=m%60;return`${String(h).padStart(2,'0')}:${String(mm).padStart(2,'0')}`}
+function blockDuration(b){return`${timeToMins(b.end)-timeToMins(b.start)} min`}
+
+function getCurrentBlock(){
+  const now=new Date();
+  const cur=now.getHours()*60+now.getMinutes();
+  return SCHEDULE.find(b=>cur>=timeToMins(b.start)&&cur<timeToMins(b.end))||null;
 }
-function setState(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
-
-function getScheduleDone()  { return getState('schedule-'+todayKey(), {}); }
-function setScheduleDone(v) { setState('schedule-'+todayKey(), v); }
-function getHabitsDone()    { return getState('habits-'+todayKey(), {}); }
-function setHabitsDone(v)   { setState('habits-'+todayKey(), v); }
-function getWeeklyDone()    { return getState('weekly-goals-'+weekKey(), {}); }
-function setWeeklyDone(v)   { setState('weekly-goals-'+weekKey(), v); }
-function getWeekDays()      { return getState('weekdays-'+weekKey(), {}); }
-function setWeekDays(v)     { setState('weekdays-'+weekKey(), v); }
-function getHabitStreaks()  { return getState('habit-streaks', {}); }
-function setHabitStreaks(v) { setState('habit-streaks', v); }
-function getNotes()         { return getState('notes', []); }
-function setNotes(v)        { setState('notes', v); }
-function getWeekScore()     { return getState('weekscore-'+weekKey(), 0); }
-function setWeekScore(v)    { setState('weekscore-'+weekKey(), v); }
-
-// ─── INIT ────────────────────────────────────────────────────────────────────
-
-function init() {
-  setDate();
-  renderSchedule();
-  renderHabits();
-  renderWeekly();
-  renderNotes();
-  updateProgress();
-}
-
-function setDate() {
-  const d = new Date();
-  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
-  document.getElementById('datePill').textContent = d.toLocaleDateString('en-GB', opts);
-  const h = d.getHours();
-  const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-  document.querySelector('.greeting').innerHTML = `${greet}, <span>Venkat</span> 👋`;
+function getNextBlock(){
+  const now=new Date();
+  const cur=now.getHours()*60+now.getMinutes();
+  return SCHEDULE.find(b=>timeToMins(b.start)>cur)||null;
 }
 
-// ─── SCHEDULE ────────────────────────────────────────────────────────────────
+// ─── NOTIFICATIONS ──────────────────────────────────────────────────────────
+let notifEnabled=false;
+let lastNotifiedId=null;
 
-function renderSchedule() {
-  const done = getScheduleDone();
-  const container = document.getElementById('scheduleBlocks');
-  container.innerHTML = SCHEDULE.map(b => `
+function updateNotifUI(){
+  const perm=('Notification' in window)?Notification.permission:'unsupported';
+  const btn=document.getElementById('notifBtn');
+  const status=document.getElementById('notifStatus');
+  const banner=document.getElementById('notifBanner');
+  if(perm==='unsupported'){
+    status.textContent='Push notifications are not supported in this browser.';
+    btn.style.display='none';
+    return;
+  }
+  if(perm==='granted'){
+    notifEnabled=true;
+    status.textContent='✓ Notifications enabled — you will be reminded when each block starts.';
+    btn.textContent='Disable';
+    btn.classList.add('off');
+    btn.onclick=disableNotifs;
+  } else if(perm==='denied'){
+    status.textContent='Notifications blocked. Go to browser settings → site settings → allow notifications for this page.';
+    btn.style.display='none';
+  } else {
+    status.textContent='Enable push notifications to get reminders when each block starts.';
+    btn.textContent='Enable notifications';
+    btn.classList.remove('off');
+    btn.onclick=requestNotifPermission;
+  }
+}
+
+function requestNotifPermission(){
+  if(!('Notification' in window)){showToast('Notifications not supported');return}
+  Notification.requestPermission().then(p=>{
+    updateNotifUI();
+    if(p==='granted') showToast('Notifications enabled ✓');
+    else if(p==='denied') showToast('Notifications blocked in browser');
+  });
+}
+
+function disableNotifs(){
+  notifEnabled=false;
+  const btn=document.getElementById('notifBtn');
+  const status=document.getElementById('notifStatus');
+  btn.textContent='Enable notifications';
+  btn.classList.remove('off');
+  btn.onclick=requestNotifPermission;
+  status.textContent='Notifications paused. Click enable to turn back on.';
+  showToast('Notifications paused');
+}
+
+function fireNotification(block){
+  if(!notifEnabled||Notification.permission!=='granted') return;
+  if(lastNotifiedId===block.id) return;
+  lastNotifiedId=block.id;
+  const n=new Notification(`Time for: ${block.title}`, {
+    body:`${block.start} – ${block.end} · ${blockDuration(block)}\n${block.desc}`,
+    icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%237c6af7"/><text x="16" y="22" text-anchor="middle" font-size="18" fill="white">V</text></svg>',
+    badge:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%237c6af7"/></svg>',
+    requireInteraction:false,
+    silent:false
+  });
+  n.onclick=()=>{window.focus();n.close()};
+}
+
+// ─── LIVE CLOCK + CURRENT BLOCK ─────────────────────────────────────────────
+function tickClock(){
+  const now=new Date();
+  const hh=String(now.getHours()).padStart(2,'0');
+  const mm=String(now.getMinutes()).padStart(2,'0');
+  const ss=String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('liveClock').textContent=`${hh}:${mm}:${ss}`;
+
+  const cur=getCurrentBlock();
+  const nxt=getNextBlock();
+  const banner=document.getElementById('nowText');
+
+  if(cur){
+    // highlight active block card
+    document.querySelectorAll('.block').forEach(el=>el.classList.remove('now-active'));
+    const activeEl=document.getElementById('block-'+cur.id);
+    if(activeEl) activeEl.classList.add('now-active');
+
+    const endMins=timeToMins(cur.end);
+    const curMins=now.getHours()*60+now.getMinutes();
+    const remaining=endMins-curMins;
+    banner.innerHTML=`<span class="now-time">${cur.start}–${cur.end}</span>&nbsp; <strong style="color:var(--text)">${cur.title}</strong> &nbsp;<span style="color:var(--muted)">— ${remaining} min remaining</span>`;
+    fireNotification(cur);
+  } else if(nxt){
+    document.querySelectorAll('.block').forEach(el=>el.classList.remove('now-active'));
+    const startMins=timeToMins(nxt.start);
+    const curMins=now.getHours()*60+now.getMinutes();
+    const until=startMins-curMins;
+    banner.innerHTML=`Next: <span class="now-time">${nxt.start}</span>&nbsp; <strong style="color:var(--text)">${nxt.title}</strong> &nbsp;<span style="color:var(--muted)">— in ${until} min</span>`;
+    // Notify 1 min before
+    if(until===1) fireNotification({...nxt, title:'Starting soon: '+nxt.title});
+  } else {
+    banner.innerHTML=`<span style="color:var(--muted)">Day complete — great work today, Venkat 🙌</span>`;
+  }
+
+  // Update greeting
+  const h=now.getHours();
+  const greet=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  document.querySelector('.greeting').innerHTML=`${greet}, <span>Venkat</span> 👋`;
+}
+
+// ─── RENDER SCHEDULE ────────────────────────────────────────────────────────
+function renderSchedule(){
+  const done=getScheduleDone();
+  document.getElementById('scheduleBlocks').innerHTML=SCHEDULE.map(b=>`
     <div class="block ${done[b.id]?'done':''}" id="block-${b.id}" onclick="toggleBlock('${b.id}')">
       <div class="check"><span class="check-mark">✓</span></div>
+      <div class="block-time-col">
+        <div class="block-time-big">${b.start}</div>
+        <div class="block-time-big" style="color:var(--muted);font-size:12px">– ${b.end}</div>
+        <div class="block-time-dur">${blockDuration(b)}</div>
+        <span class="block-tag tag-${b.tag}">${b.tagLabel}</span>
+      </div>
       <div class="block-body">
-        <div class="block-meta">
-          <span class="block-time">${b.time}</span>
-          <span class="block-tag tag-${b.tag}">${b.tagLabel}</span>
-        </div>
         <div class="block-title">${b.title}</div>
         <div class="block-desc">${b.desc}</div>
       </div>
@@ -463,169 +423,133 @@ function renderSchedule() {
   `).join('');
 }
 
-function toggleBlock(id) {
-  const done = getScheduleDone();
-  done[id] = !done[id];
+function toggleBlock(id){
+  const done=getScheduleDone();
+  done[id]=!done[id];
   setScheduleDone(done);
-  const el = document.getElementById('block-'+id);
-  el.classList.toggle('done', done[id]);
+  document.getElementById('block-'+id).classList.toggle('done',done[id]);
   updateProgress();
   if(done[id]) showToast('Block completed ✓');
 }
 
-function resetDay() {
+function resetDay(){
   setScheduleDone({});
   renderSchedule();
   updateProgress();
   showToast('Schedule reset for today');
 }
 
-function updateProgress() {
-  const done = getScheduleDone();
-  const total = SCHEDULE.length;
-  const count = Object.values(done).filter(Boolean).length;
-  document.getElementById('progressCount').textContent = `${count} / ${total} done`;
-  document.getElementById('progressFill').style.width = (total ? (count/total*100) : 0)+'%';
+function updateProgress(){
+  const done=getScheduleDone();
+  const total=SCHEDULE.length;
+  const count=Object.values(done).filter(Boolean).length;
+  document.getElementById('progressCount').textContent=`${count} / ${total} done`;
+  document.getElementById('progressFill').style.width=(total?(count/total*100):0)+'%';
 }
 
-// ─── HABITS ──────────────────────────────────────────────────────────────────
-
-function renderHabits() {
-  const done = getHabitsDone();
-  const streaks = getHabitStreaks();
-  const count = Object.values(done).filter(Boolean).length;
-  const total = HABITS.length;
-
-  document.getElementById('habitStats').innerHTML = `
+// ─── HABITS ─────────────────────────────────────────────────────────────────
+function renderHabits(){
+  const done=getHabitsDone();
+  const streaks=getHabitStreaks();
+  const count=Object.values(done).filter(Boolean).length;
+  const total=HABITS.length;
+  document.getElementById('habitStats').innerHTML=`
     <div class="stat"><div class="stat-num">${count}</div><div class="stat-lbl">done today</div></div>
     <div class="stat"><div class="stat-num">${total}</div><div class="stat-lbl">total habits</div></div>
     <div class="stat"><div class="stat-num">${Math.round(count/total*100)||0}%</div><div class="stat-lbl">completion</div></div>
-    <div class="stat"><div class="stat-num">${Math.max(0,...HABITS.map(h=>streaks[h.id]||0))}</div><div class="stat-lbl">best streak 🔥</div></div>
-  `;
-
-  document.getElementById('habitList').innerHTML = HABITS.map(h => `
+    <div class="stat"><div class="stat-num">${Math.max(0,...HABITS.map(h=>streaks[h.id]||0))}</div><div class="stat-lbl">best streak 🔥</div></div>`;
+  document.getElementById('habitList').innerHTML=HABITS.map(h=>`
     <div class="habit ${done[h.id]?'done':''}" id="habit-${h.id}" onclick="toggleHabit('${h.id}')">
       <div class="habit-check">${done[h.id]?'✓':''}</div>
       <span class="habit-name">${h.icon} ${h.name}</span>
       ${streaks[h.id]>1?`<span class="habit-streak">${streaks[h.id]}🔥</span>`:''}
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
-function toggleHabit(id) {
-  const done = getHabitsDone();
-  const streaks = getHabitStreaks();
-  done[id] = !done[id];
-  if(done[id]) streaks[id] = (streaks[id]||0)+1;
-  setHabitsDone(done);
-  setHabitStreaks(streaks);
+function toggleHabit(id){
+  const done=getHabitsDone();
+  const streaks=getHabitStreaks();
+  done[id]=!done[id];
+  if(done[id]) streaks[id]=(streaks[id]||0)+1;
+  setHabitsDone(done);setHabitStreaks(streaks);
   renderHabits();
   if(done[id]) showToast('Habit tracked 🔥');
 }
 
-function resetHabits() {
-  setHabitsDone({});
-  renderHabits();
-  showToast('Habits reset for today');
-}
+function resetHabits(){setHabitsDone({});renderHabits();showToast('Habits reset for today')}
 
-// ─── WEEKLY ──────────────────────────────────────────────────────────────────
-
-function renderWeekly() {
-  const days = ['S','M','T','W','T','F','S'];
-  const today = new Date().getDay();
-  const weekDays = getWeekDays();
-  document.getElementById('weeklyGrid').innerHTML = days.map((d,i) => `
+// ─── WEEKLY ─────────────────────────────────────────────────────────────────
+function renderWeekly(){
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const today=new Date().getDay();
+  const weekDays=getWeekDays();
+  document.getElementById('weeklyGrid').innerHTML=days.map((d,i)=>`
     <div class="day-col">
       <div class="day-name">${d}</div>
-      <div class="day-dot ${i===today?'today':''} ${weekDays[i]?'filled':''}" onclick="toggleDay(${i})">${i===today?'•':''}</div>
-    </div>
-  `).join('');
-
-  const wdone = getWeeklyDone();
-  document.getElementById('weeklyGoals').innerHTML = WEEKLY_GOALS.map(g => `
+      <div class="day-dot ${i===today?'today':''} ${weekDays[i]?'filled':''}" onclick="toggleDay(${i})">${weekDays[i]?'✓':''}</div>
+    </div>`).join('');
+  const wdone=getWeeklyDone();
+  document.getElementById('weeklyGoals').innerHTML=WEEKLY_GOALS.map(g=>`
     <div class="block ${wdone[g.id]?'done':''}" id="wgoal-${g.id}" onclick="toggleWeeklyGoal('${g.id}')">
       <div class="check"><span class="check-mark">✓</span></div>
-      <div class="block-body">
-        <div class="block-title">${g.title}</div>
-        <div class="block-desc">${g.desc}</div>
-      </div>
-    </div>
-  `).join('');
+      <div class="block-body"><div class="block-title">${g.title}</div><div class="block-desc">${g.desc}</div></div>
+    </div>`).join('');
 }
 
-function toggleDay(i) {
-  const weekDays = getWeekDays();
-  weekDays[i] = !weekDays[i];
-  setWeekDays(weekDays);
-  renderWeekly();
-}
-
-function toggleWeeklyGoal(id) {
-  const done = getWeeklyDone();
-  done[id] = !done[id];
-  setWeeklyDone(done);
-  const el = document.getElementById('wgoal-'+id);
-  el.classList.toggle('done', done[id]);
+function toggleDay(i){const w=getWeekDays();w[i]=!w[i];setWeekDays(w);renderWeekly()}
+function toggleWeeklyGoal(id){
+  const done=getWeeklyDone();done[id]=!done[id];setWeeklyDone(done);
+  document.getElementById('wgoal-'+id).classList.toggle('done',done[id]);
   if(done[id]) showToast('Weekly goal done ✓');
 }
 
-// ─── NOTES ───────────────────────────────────────────────────────────────────
-
-function renderNotes() {
-  const score = getWeekScore();
-  const btns = document.getElementById('scoreButtons');
-  btns.innerHTML = [1,2,3,4,5,6,7,8,9,10].map(n=>`
-    <button onclick="setScore(${n})" style="
-      width:32px;height:32px;border-radius:50%;border:0.5px solid ${score===n?'var(--accent)':'var(--border2)'};
-      background:${score===n?'var(--accent)':'transparent'};
-      color:${score===n?'#fff':'var(--muted)'};font-size:12px;font-weight:500;cursor:pointer;transition:all 0.15s">${n}</button>
-  `).join('');
-
-  const notes = getNotes();
-  const pastEl = document.getElementById('pastNotes');
-  if(!notes.length) { pastEl.innerHTML = '<p style="color:var(--muted);font-size:13px">No notes yet. Start journalling after your first day.</p>'; return; }
-  pastEl.innerHTML = notes.slice().reverse().slice(0,7).map(n=>`
+// ─── NOTES ──────────────────────────────────────────────────────────────────
+function renderNotes(){
+  const score=getWeekScore();
+  document.getElementById('scoreButtons').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`
+    <button onclick="setScore(${n})" style="width:32px;height:32px;border-radius:50%;border:0.5px solid ${score===n?'var(--accent)':'var(--border2)'};background:${score===n?'var(--accent)':'transparent'};color:${score===n?'#fff':'var(--muted)'};font-size:12px;font-weight:500;cursor:pointer;transition:all 0.15s">${n}</button>`).join('');
+  const notes=getNotes();
+  const pastEl=document.getElementById('pastNotes');
+  if(!notes.length){pastEl.innerHTML='<p style="color:var(--muted);font-size:13px">No notes yet.</p>';return}
+  pastEl.innerHTML=notes.slice().reverse().slice(0,7).map(n=>`
     <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px 14px">
       <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-family:'JetBrains Mono',monospace">${n.date}</div>
       <div style="font-size:13px;color:var(--text);line-height:1.6;white-space:pre-wrap">${n.text}</div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
-function saveNote() {
-  const box = document.getElementById('noteBox');
-  const text = box.value.trim();
-  if(!text) return;
-  const notes = getNotes();
-  notes.push({ date: new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'}), text });
-  setNotes(notes);
-  box.value = '';
-  renderNotes();
-  showToast('Note saved ✓');
+function saveNote(){
+  const box=document.getElementById('noteBox');
+  const text=box.value.trim();if(!text)return;
+  const notes=getNotes();
+  notes.push({date:new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'}),text});
+  setNotes(notes);box.value='';renderNotes();showToast('Note saved ✓');
 }
 
-function setScore(n) {
-  setWeekScore(n);
-  renderNotes();
-  showToast(`Week scored ${n}/10`);
-}
+function setScore(n){setWeekScore(n);renderNotes();showToast(`Week scored ${n}/10`)}
 
-// ─── UI HELPERS ──────────────────────────────────────────────────────────────
-
-function switchTab(id) {
+// ─── UI ─────────────────────────────────────────────────────────────────────
+function switchTab(id,el){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-'+id).classList.add('active');
-  event.target.classList.add('active');
+  el.classList.add('active');
   if(id==='notes') renderNotes();
 }
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 1800);
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+function init(){
+  const d=new Date();
+  document.getElementById('datePill').textContent=d.toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  renderSchedule();renderHabits();renderWeekly();renderNotes();updateProgress();
+  updateNotifUI();
+  tickClock();
+  setInterval(tickClock,1000);
 }
 
 init();
