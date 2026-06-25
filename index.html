@@ -373,6 +373,7 @@ function tickClock(){
   const cur=getCurrentBlock();
   const nxt=getNextBlock();
   const banner=document.getElementById('nowText');
+  const USER_NAME='Venkat';
 
   if(cur){
     // highlight active block card
@@ -394,13 +395,13 @@ function tickClock(){
     // Notify 1 min before
     if(until===1) fireNotification({...nxt, title:'Starting soon: '+nxt.title});
   } else {
-    banner.innerHTML=`<span style="color:var(--muted)">Day complete — great work today, Venkat 🙌</span>`;
+    banner.innerHTML=`<span style="color:var(--muted)">Day complete — great work today, ${USER_NAME} 🙌</span>`;
   }
 
   // Update greeting
   const h=now.getHours();
   const greet=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-  document.querySelector('.greeting').innerHTML=`${greet}, <span>Venkat</span> 👋`;
+  document.querySelector('.greeting').innerHTML=`${greet}, <span>${USER_NAME}</span> 👋`;
 }
 
 // ─── RENDER SCHEDULE ────────────────────────────────────────────────────────
